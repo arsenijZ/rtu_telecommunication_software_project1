@@ -1,0 +1,25 @@
+Linux netlab 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+core (id: 2)
+access (id: 1)
+ue (id: 0)
+== ue
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ue-acc@if20      UP             10.0.1.10/24 fe80::4814:acff:fed2:7425/64 
+default via 10.0.1.1 dev ue-acc 
+10.0.1.0/24 dev ue-acc proto kernel scope link src 10.0.1.10 
+== access
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+acc-ue@if21      UP             10.0.1.1/24 fe80::9c3b:10ff:fe99:cba7/64 
+acc-core@if22    UP             10.0.2.2/24 fe80::d81f:9fff:fe48:2f99/64 
+default via 10.0.2.1 dev acc-core 
+10.0.1.0/24 dev acc-ue proto kernel scope link src 10.0.1.1 
+10.0.2.0/24 dev acc-core proto kernel scope link src 10.0.2.2 
+== core
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+core-acc@if23    UP             10.0.2.1/24 fe80::bcbd:3eff:fe1a:680b/64 
+core-host@if24   UP             10.0.3.1/24 fe80::e0a6:79ff:fe74:e318/64 
+default via 10.0.3.2 dev core-host 
+10.0.1.0/24 via 10.0.2.2 dev core-acc 
+10.0.2.0/24 dev core-acc proto kernel scope link src 10.0.2.1 
+10.0.3.0/24 dev core-host proto kernel scope link src 10.0.3.1 
